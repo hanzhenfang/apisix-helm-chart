@@ -36,7 +36,7 @@ apiVersion: extensions/v1beta1
 kind: Ingress
 metadata:
   name: {{ $fullName }}
-  namespace: {{ .Release.Namespace }}
+  namespace: {{ .Release.Namespace | quote }}
   labels:
     {{- include "apisix.labels" . | nindent 4 }}
   {{- with .Values.control.ingress.annotations }}

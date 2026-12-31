@@ -6,7 +6,7 @@ templates:
   - ingress-admin.yaml
   - ingress-control.yaml
 release:
-  namespace: custom-namespace
+  namespace: "123"
 tests:
   - it: omits the standalone ConfigMap and Ingress resources by default
     asserts:
@@ -19,7 +19,7 @@ tests:
     asserts:
       - equal:
           path: metadata.namespace
-          value: custom-namespace
+          value: "123"
   - it: skips ConfigMap creation when an existing ConfigMap is configured
     template: apisix-config-cm.yaml
     set:
@@ -35,7 +35,7 @@ tests:
     asserts:
       - equal:
           path: metadata.namespace
-          value: custom-namespace
+          value: "123"
   - it: sets the release namespace on the admin Ingress
     template: ingress-admin.yaml
     set:
@@ -44,7 +44,7 @@ tests:
     asserts:
       - equal:
           path: metadata.namespace
-          value: custom-namespace
+          value: "123"
   - it: sets the release namespace on the control Ingress
     template: ingress-control.yaml
     set:
@@ -53,4 +53,4 @@ tests:
     asserts:
       - equal:
           path: metadata.namespace
-          value: custom-namespace
+          value: "123"
